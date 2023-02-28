@@ -19,4 +19,14 @@ There are several constructs I've included. Some of are stored as separate PY fi
 * SET_RTC() - PICO W has a Real Time Clock but not maintained with a battery. This means at power on, it defaults to it's 'epoch' of '2021-01-01 00:00:00'. Micropython also does not handle Time Zones. This means that if use an NTP call to get the GMT, you have to mangle the time to set up your local time. I found a reference to a site that returns the time in the time zone for a specific city. This is used to set the RTC which Micropython uses. One other note if using Thonny with Micropython is that Thonny seems to set RTC which can be confusing when downloading and running programs from Thonny.
 * LOG_TIME(module) - Common routine for prefixing a new entry to LOG_FILE.TXT
 
+## PICOW_BOOT_TEMPLATE_WITH_COMMENTS.PY 
+
+The main flow of this template are:
+1. Create new LOG_FILE.TXT based on the parameter in PARAMS.PY
+2. Disconnect the WiFi if connected to ensure all code is run
+3. Connect the WiFi. While this in process, the LED on the PICO W will flash. Once a connection is made, the LED is left on.
+4. Set RTC with the new local time
+5. Set the GLOBAL variable BOOT_OK for MAIN.PY to read.
+
+
 
