@@ -7,8 +7,6 @@ As part of the road travelled, I discovered that in the Mictopython deployment, 
 
 In my search, what I didn't find were any templates to start a new project with. This led me to create this project.
 
-One other point. I have been advised that the team maintaining Micropython is small. They also port to many platforms with the PICO being just one. I've found in consistencies between the Micropython documentation and the actual behavior on the PICO W. One useful tip I found is to use 'help' to find out what is really implemented. For example, to find out what is exposed for RTC use >>> help(machine.RTC) this will list both the functions as well as variables to test. 
-
 I hope you find it useful.
 
 ## COMPONENTS
@@ -21,7 +19,7 @@ There are several constructs I've included. Some of are stored as separate PY fi
 * SET_RTC() - PICO W has a Real Time Clock but not maintained with a battery. This means at power on, it defaults to it's 'epoch' of '2021-01-01 00:00:00'. Micropython also does not handle Time Zones. This means that if use an NTP call to get the GMT, you have to mangle the time to set up your local time. I found a reference to a site that returns the time in the time zone for a specific city. This is used to set the RTC which Micropython uses. One other note if using Thonny with Micropython is that Thonny seems to set RTC which can be confusing when downloading and running programs from Thonny.
 * LOG_TIME(module) - Common routine for prefixing a new entry to LOG_FILE.TXT
 
-## PICOW_BOOT_TEMPLATE_WITH_COMMENTS.PY 
+### PICOW_BOOT_TEMPLATE_WITH_COMMENTS.PY 
 
 The main flow of this template are:
 1. Create new LOG_FILE.TXT based on the parameter in PARAMS.PY
@@ -30,7 +28,7 @@ The main flow of this template are:
 4. Set RTC with the new local time
 5. Set the GLOBAL variable BOOT_OK for MAIN.PY to read.
 
-## PICOW_MAIN_TEMPLATE_WITH_COMMENTS.PY
+### PICOW_MAIN_TEMPLATE_WITH_COMMENTS.PY
 
 This template assumes a PICO DISPLAY is attached. Calls to the display are mostly isolated in functions.
 
@@ -43,3 +41,9 @@ The main flow of this template are:
 * <<< MAINLINE CODE FOR PROJECT >>>
 * Perform Micropython garbage collection to maximize RAM
 
+## NOTES ON DEVELOPING FOR THE PICO W WITH MICROPYTHON
+
+Some notes when working with this environment
+
+* I have been advised that the team maintaining Micropython is small. They also port to many platforms with the PICO being just one. I've found in consistencies between the Micropython documentation and the actual behavior on the PICO W. One useful tip I found is to use 'help' to find out what is really implemented. For example, to find out what is exposed for RTC use >>> help(machine.RTC) this will list both the functions as well as variables to test. 
+* I ran into a problem where I didn't think MAIN was running after BOOT. I think part of the issue is using Thonny and not completely understanding it's relation to the PICO W. When you apply POWER or perform a MACHINE.RESET both BOOT and MAIN will run. If you perform a MACHINE.SOFT_RESET BOOT will run but not MAIN. Also the MACHINE.RESET_CAUSE for POWER is '1'; for RESET and SOFT_RESET the value is '3'. These can be seen in HELP(MACHINE)
