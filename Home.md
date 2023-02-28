@@ -7,6 +7,8 @@ As part of the road travelled, I discovered that in the Mictopython deployment, 
 
 In my search, what I didn't find were any templates to start a new project with. This led me to create this project.
 
+One other point. I have been advised that the team maintaining Micropython is small. They also port to many platforms with the PICO being just one. I've found in consistencies between the Micropython documentation and the actual behavior on the PICO W. One useful tip I found is to use 'help' to find out what is really implemented. For example, to find out what is exposed for RTC use >>> help(machine.RTC) this will list both the functions as well as variables to test. 
+
 I hope you find it useful.
 
 ## COMPONENTS
