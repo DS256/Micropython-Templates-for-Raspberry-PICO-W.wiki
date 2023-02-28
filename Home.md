@@ -30,5 +30,16 @@ The main flow of this template are:
 4. Set RTC with the new local time
 5. Set the GLOBAL variable BOOT_OK for MAIN.PY to read.
 
+## PICOW_MAIN_TEMPLATE_WITH_COMMENTS.PY
 
+This template assumes a PICO DISPLAY is attached. Calls to the display are mostly isolated in functions.
+
+The main flow of this template are:
+1. Open, append mode, the LOG_FILE.TXT based on the parameter in PARAMS.PY
+2. Initialize and clear the PICO DISPLAY. This initial configuration is to support a 6x23 text line display. Changes can be made to other modes.
+3. Start main loop
+* Check of WiFi is connected. If not, perform a machine.soft_reset() to re-run BOOT.PY
+* Check to see if we need to refresh the Real Time Clock and if so, call set_rtc()
+* <<< MAINLINE CODE FOR PROJECT >>>
+* Perform Micropython garbage collection to maximize RAM
 
