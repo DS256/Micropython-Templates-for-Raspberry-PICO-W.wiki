@@ -1,5 +1,6 @@
 # Micropython Templates for Raspberry PICO W
 _February 28, 2023_
+
 I am in debt to those who came before me in posting information on the web that helped me overcome issues as I explored the PICO W with PICO Display. I obtained these with the idea of creating a handy display from my weather station in the house.
 
 As part of the road travelled, I discovered that in the Mictopython deployment, there are two separate files used; BOOT.PY and MAIN.PY. BOOT is used for housekeeping chores like connecting Wi-Fi. Remember, the PICO W has limited memory. This approach seems to keep the useable space up. GLOBAL variables are shared between BOOT and MAIN so information can be passed. This is important since an error exit from BOOT does not prevent MAIN from running.
