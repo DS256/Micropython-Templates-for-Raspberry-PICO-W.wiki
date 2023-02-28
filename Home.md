@@ -26,7 +26,7 @@ There are several constructs I've included. Some of are stored as separate PY fi
 The main flow of this template are:
 1. Create new LOG_FILE.TXT based on the parameter in PARAMS.PY
 2. Disconnect the WiFi if connected to ensure all code is run
-3. Connect the WiFi. While this in process, the LED on the PICO W will flash. Once a connection is made, the LED is left on. I found the first time I connected to my home WiFi, this took many attempts. Not sure the reason. One tip was to set the 'COUNTRY' in PICO W to (theoretically) limit the country specific processing.
+3. Connect the WiFi. While this in process, the LED on the PICO W will flash. Once a connection is made, the LED is left on. I found the first time I connected to my home WiFi, this took many attempts. Not sure the reason but others have reported the same experience. One tip was to set the 'COUNTRY' in PICO W to (theoretically) limit the country specific processing.
 4. Set RTC with the new local time
 5. Set the GLOBAL variable BOOT_OK for MAIN.PY to read.
 
