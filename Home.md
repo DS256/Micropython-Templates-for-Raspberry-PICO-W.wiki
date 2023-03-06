@@ -42,8 +42,9 @@ The main flow of this template are:
 
 ## NOTES ON DEVELOPING FOR THE PICO W WITH MICROPYTHON
 
-Some notes when working with this environment
+Some notes when working with PICO W, PICO DISPLAY, Micropython and Thonny
 
+* I installed [the firmware](https://github.com/pimoroni/pimoroni-pico/releases) from PICO Display [pimoroni-picow-v1.19.15-micropython.uf2](https://github.com/pimoroni/pimoroni-pico/releases/download/v1.19.15/pimoroni-picow-v1.19.15-micropython.uf2)
 * I have been advised that the team maintaining Micropython is small. They also port to many platforms with the PICO being just one. I've found in consistencies between the Micropython documentation and the actual behavior on the PICO W. One useful tip I found is to use 'help' to find out what is really implemented. For example, to find out what is exposed for RTC use >>> help(machine.RTC) this will list both the functions as well as variables to test. 
 * PICO uses the Wake feature to implement the resets. This means the reset cause will always be 3 (WDT)
 * I ran into a problem where MAIN was running after BOOT on a soft reset. Part of this is using Thonny. See this [forum post](https://github.com/orgs/micropython/discussions/10884) and [here](https://groups.google.com/g/thonny/c/g7IaeUeqKHE)
